@@ -214,19 +214,19 @@ class ServerlessCustomDomain {
         Logging.logWarning(
           `Failed to resolve credentials via getAwsSdkV3Config(); falling back to the AWS SDK v3 default chain: ${error.message}`
         );
-        Globals.credentials = null;
+        Globals.credentials = undefined;
       }
       return;
     }
     try {
       Globals.credentials = awsProvider && typeof awsProvider.getCredentials === "function"
         ? awsProvider.getCredentials()
-        : null;
+        : undefined;
     } catch (error) {
       Logging.logWarning(
         `Failed to resolve credentials via getCredentials(); falling back to the AWS SDK v3 default chain: ${error.message}`
       );
-      Globals.credentials = null;
+      Globals.credentials = undefined;
     }
   }
 
